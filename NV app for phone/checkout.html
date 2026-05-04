@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NV Luxury - Checkout</title>
+  <link rel="icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="assets/logo/nv-logo.svg" alt="NV Luxury Logo">
+      <span class="brand-name">NV LUXURY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <div class="nav-icons">
+      <div class="nav-search">
+        <input type="search" id="search-input" placeholder="Ask AI for luxury style..." aria-label="AI Search NV Luxury" autocomplete="off">
+        <button type="button" id="search-button" class="btn-secondary">Search</button>
+        <button type="button" id="ai-mode-toggle" class="btn-secondary btn-ai-mode">AI Mode ON</button>
+        <div class="search-suggestions hidden" id="search-suggestions"></div>
+      </div>
+      <a href="#" id="wishlist-icon" class="wishlist-trigger">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="wishlist-count hidden" id="wishlist-count">0</span>
+      </a>
+      <a href="cart.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="m1 1 4 4h15l-1 5H6"></path>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <section class="checkout">
+    <div class="checkout-header">
+      <h1>✨ Complete Your Journey</h1>
+      <div class="checkout-steps">
+        <div class="step active">
+          <span class="step-number">1</span>
+          <span class="step-name">Shipping</span>
+        </div>
+        <div class="step active">
+          <span class="step-number">2</span>
+          <span class="step-name">Payment</span>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <span class="step-name">Confirmation</span>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-container">
+      <div class="checkout-form">
+        <div class="form-section">
+          <h2>📍 Delivery Address</h2>
+          <form id="checkout-form">
+            <div class="form-row">
+              <input type="text" id="name" placeholder="Full Name" required>
+              <input type="email" id="email" placeholder="Email" required>
+            </div>
+            <input type="text" id="address" placeholder="Street Address" required>
+            <div class="form-row">
+              <input type="text" id="city" placeholder="City" required>
+              <input type="text" id="zip" placeholder="ZIP Code" required>
+            </div>
+            <input type="text" id="country" placeholder="Country" required>
+          </form>
+        </div>
+        <div class="form-section">
+          <h2>💳 Payment Method</h2>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" checked>
+              <span class="payment-label">💳 Credit Card</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="upi">
+              <span class="payment-label">📱 Digital Wallet</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="mock">
+              <span class="payment-label">🔐 Secure Payment</span>
+            </label>
+          </div>
+          <div id="card-details" class="card-details">
+            <input type="text" id="card-number" placeholder="Card Number" maxlength="16">
+            <div class="form-row">
+              <input type="text" id="expiry" placeholder="MM/YY">
+              <input type="text" id="cvv" placeholder="CVV" maxlength="4">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="order-summary">
+        <div class="summary-card premium">
+          <h2>💎 Order Summary</h2>
+          <div id="order-items" class="order-items">
+            <!-- Order items -->
+          </div>
+          <div class="summary-breakdown">
+            <div class="breakdown-row">
+              <span>Subtotal</span>
+              <span>$<span id="order-subtotal">0</span></span>
+            </div>
+            <div class="breakdown-row">
+              <span>Luxury Concierge</span>
+              <span>$<span id="concierge-fee">0</span></span>
+            </div>
+            <div class="breakdown-row">
+              <span>Shipping</span>
+              <span class="free-shipping">COMPLIMENTARY</span>
+            </div>
+            <div class="breakdown-divider"></div>
+            <div class="breakdown-row total-row">
+              <span>✨ Your Royal Investment</span>
+              <span class="royal-total">$<span id="order-total">0</span></span>
+            </div>
+          </div>
+          <button id="place-order" class="btn-primary btn-order">🎁 Claim Your Luxury</button>
+          <p class="secure-text">🔒 100% Secure. Your luxury awaits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <!-- Same footer -->
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>NV Luxury</h4>
+        <p>Where Dreams Meet Diamonds ✨</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="#D4AF37"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+          <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="#D4AF37"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.749.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001.012.017z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>✨ 2026 NV Luxury | Luxury is a Mindset. Own It. ✨</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>

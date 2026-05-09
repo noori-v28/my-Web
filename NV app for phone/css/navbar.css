@@ -157,9 +157,50 @@
 /* Responsive Navbar */
 @media (max-width: 768px) {
   .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 90px 20px 15px;
+    gap: 12px;
+    min-height: 140px;
+  }
+
+  .nav-search {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 100%;
+    margin: 0;
+    display: flex;
     flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(14, 14, 14, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 12px 14px;
+    border-radius: 30px;
+    z-index: 1100;
+  }
+
+  .nav-search input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .nav-icons {
+    order: 0;
+    width: 100%;
+    display: flex;
     justify-content: space-between;
-    padding: 15px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 0;
   }
 
   .nav-links {
@@ -183,23 +224,5 @@
   .nav-links li a {
     display: block;
     padding: 10px 15px;
-  }
-
-  .nav-icons {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  .nav-search {
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  .nav-search input {
-    min-width: 0;
-    width: 100%;
   }
 }
